@@ -295,3 +295,57 @@ namespace Models.ResumeInfo.Apart
     }
 }
 ```
+## ToString() 用于调试
+```cpp
+public override string ToString()
+{
+    StringBuilder sb = new StringBuilder();
+
+    sb.AppendLine("=== Resume Information ===");
+    sb.AppendLine("Basic Information:");
+    sb.AppendLine(BaseInfo.ToString());
+    sb.AppendLine();
+
+    sb.AppendLine("Education Background:");
+    sb.AppendLine(EduBG.ToString());
+    sb.AppendLine();
+
+    sb.AppendLine("Skills:");
+    if (Skills.Any())
+        sb.AppendLine(string.Join(", ", Skills));
+    else
+        sb.AppendLine("None");
+    sb.AppendLine();
+
+    sb.AppendLine("Work Experience:");
+    if (WorkExpers.Any())
+    {
+        foreach (var workExper in WorkExpers)
+        {
+            sb.AppendLine(workExper.ToString());
+        }
+    }
+    else
+    {
+        sb.AppendLine("No work experience.");
+    }
+
+    return sb.ToString();
+}
+```
+> 结果示例如下
+```cpp
+=== Resume Information ===
+Basic Information:
+ID: 0, Name: 闫振斌, Age: 0, Phone: 18146552582
+
+解析内容如下:
+Education Background:
+School Name: 青岛科技大学, School Type: , Degree: 本科, Major: 数据科学与大数据技术
+
+Skills:
+Jpa, Aop, C++, SQL, Ioc, Vue, Java, Hive, MySQL, Cloud, Redis, C/C++, Excel, 优化, Spring, Innodb, Python, 缓存, 架构, 功能, Mybatis, Java Ee, Alibaba, Sentinel, rocketmq, 大数据, 数据库, Spring Boot, springcloud, Mybatis-Plus, Sql数据库, 数据结构, Spring框架, 程序设计, 设计模式, Elasticsearch, Mysql数据库
+
+Work Experience:
+Company: 上海致宇信息科技有限公司, Department: , Location: , Job Title: 后端开发工程师, Start: 2024 - 10, End: 2024 - 11
+```
